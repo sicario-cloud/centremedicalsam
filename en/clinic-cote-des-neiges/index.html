@@ -621,7 +621,7 @@
     (function () {
       try {
         var u = new URL(location.href), p = u.searchParams, changed = false;
-        Array.from(p.keys()).forEach(function (k) { if (/^utm_|^(fbclid|gclid|msclkid)$/i.test(k)) { p.delete(k); changed = true; } });
+        Array.from(p.keys()).forEach(function (k) { if (/^utm_/i.test(k)) { p.delete(k); changed = true; } });
         if (changed) history.replaceState(null, '', u.pathname + (p.toString() ? '?' + p : '') + u.hash);
       } catch (e) {}
     })();

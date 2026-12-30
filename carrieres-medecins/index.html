@@ -876,6 +876,7 @@
         var vals = [nom.value, mail.value, form.tel.value, form.statut.value, form.ptem.value, form.pref.value, form.msg.value];
         var body = labels.map(function (l, i) { return l + ' : ' + (vals[i] || '—'); }).join('\n');
         window.location.href = 'mailto:direction@centremedicalsam.com?subject=' + encodeURIComponent("Carrière médecin — Centre Médical S.A.M.") + '&body=' + encodeURIComponent(body);
+        setTimeout(function () { window.location.href = '/merci/'; }, 1500);
       });
     })();
   </script>
@@ -883,7 +884,7 @@
     (function () {
       try {
         var u = new URL(location.href), p = u.searchParams, changed = false;
-        Array.from(p.keys()).forEach(function (k) { if (/^utm_|^(fbclid|gclid|msclkid)$/i.test(k)) { p.delete(k); changed = true; } });
+        Array.from(p.keys()).forEach(function (k) { if (/^utm_/i.test(k)) { p.delete(k); changed = true; } });
         if (changed) history.replaceState(null, '', u.pathname + (p.toString() ? '?' + p : '') + u.hash);
       } catch (e) {}
     })();
